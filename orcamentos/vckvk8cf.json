@@ -1,0 +1,32 @@
+{
+ "profissional": "dhuann",
+ "situacao": "aberto",
+ "texto": "Veja os valores, escolha a data e reserve seu horário por aqui.",
+ "opcoes": [
+  {
+   "id": "a",
+   "nome": "Mãe com os filhos e botânica",
+   "texto": "Arte fine line, de 12 a 16 cm",
+   "valor": 450
+  },
+  {
+   "id": "b",
+   "nome": "Tesoura e pente com botânica",
+   "texto": "Fine line delicado, até 10 cm",
+   "valor": 250
+  },
+  {
+   "id": "ab",
+   "nome": "As duas no mesmo dia",
+   "texto": "Você economiza R$ 100",
+   "valor": 600,
+   "de": 700,
+   "desconto": true
+  }
+ ],
+ "observacao": "As duas artes juntas somam R$ 700.",
+ "sinal": 50,
+ "pagamento": "https://checkout.nubank.com.br/dznfP9R9qga6q6nc",
+ "pagamentoAte": "2026-12-26",
+ "observacaoDesconto": "Em dias separados, as duas ficam em R$ 700."
+}
