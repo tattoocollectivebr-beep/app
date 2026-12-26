@@ -21,11 +21,11 @@ const CONFIG={
       {id:'maior', nome:'1 tatuagem maior', texto:'Trabalhos que custam em média R$ 400', valor:250, qtd:1},
     ]},
 
-  // "horas" são os horários livres do Laser Day. Vazio: o cliente envia o pedido e o horário é combinado no WhatsApp.
-  laser:{data:'2027-01-10', preco:200, profissional:'dhuann', horas:[], fechados:[]},
+  // Laser Day das 9h às 16h (16h encerra). "horas" são os horários livres. Para fechar um: fechados:['9h']. Vazio: o cliente envia o pedido e o horário é combinado no WhatsApp.
+  laser:{data:'2027-01-10', preco:200, profissional:'dhuann', horas:['9h', '10h', '11h', '12h', '13h', '14h', '15h'], fechados:[]},
 
   // Imagem do sol que gira no botão "Quer ganhar um desconto?" dos orçamentos. Vazio: usa o desenho padrão.
-  logoSol:'',
+  logoSol:'sol.webp',
 
   // Link de pagamento reutilizável do sinal de R$ 50, se houver. Cobrança individual vai no arquivo do orçamento, em "pagamento" e "pagamentoAte". Vazio: o cliente pede os dados do Pix no WhatsApp.
   pagamentoSinal:{dhuann:'', gui:''},
