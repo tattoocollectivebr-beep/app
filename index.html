@@ -69,7 +69,8 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 <h1>O que você quer fazer?</h1>
 <a class="btn" href="#agendar" data-serv="tattoo">Agendar tatuagem / Pedir orçamento</a>
 <div class="acts">
-<a href="#cowork"><span><b>Reservar cadeira no cowork</b><small>Diária de R$ 180 para tatuadores</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
+<a href="#cowork" data-modo="Cowork"><span><b>Reservar no cowork</b><small>Diária de R$ 180 ou semana de R$ 600</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
+<a href="#cowork" data-modo="Quero trabalhar no estúdio"><span><b>Quero trabalhar no estúdio</b><small>Meia bancada ou residente mensal</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
 <a href="#flash"><span><b>Escolher um flash</b><small>Escolha o desenho ou peça uma arte exclusiva</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
 <a href="#laser"><span><b>Remover tatuagem a laser</b><small>Avaliação individual</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
 <a href="#eventos"><span><b>Realizar um evento</b><small>Espaço e flash tattoo para sua empresa</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
@@ -115,8 +116,9 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 </div></section>
 
 <style>.chairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chairs button{border:1px solid var(--line);border-radius:8px;background:#6d4329;color:var(--ink);padding:12px 8px;font:600 16px var(--f);cursor:pointer}.chairs svg{height:92px;max-width:100%;display:block;margin:auto}.plans{display:grid;gap:8px}.plans button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:16px/1.4 var(--f);cursor:pointer}.plans strong{font-size:22px;font-weight:600;grid-row:1/3;grid-column:2}.plans [aria-pressed=true] small{color:#444}ul{margin:0;padding-left:20px}li{margin-bottom:6px}</style>
-<section class="view" id="cowork"><div class="stack2"><h1>Sua cadeira no cowork</h1><p class="mut">Use o dia inteiro, das 8h à meia-noite, com quantos clientes quiser. De segunda a sábado.</p></div>
-<fieldset><legend>Sua área</legend><div class="chips" data-g="seg"></div></fieldset>
+<section class="view" id="cowork"><div class="stack2"><h1 id="cwT"></h1><p class="mut" id="cwP"></p></div>
+<fieldset><legend>O que você procura?</legend><div class="chips" data-g="modo"></div></fieldset>
+<fieldset id="segF"><legend>Sua área</legend><div class="chips" data-g="seg"></div></fieldset>
 <fieldset id="plansF"><legend>Plano</legend><div class="plans" id="plans"></div></fieldset>
 <fieldset id="chairsF"><legend>Quantas cadeiras</legend><div class="chairs" id="chairs"></div></fieldset>
 <fieldset><legend id="cdl">Data</legend><div class="cal" data-c="cdate"></div></fieldset>
@@ -212,13 +214,14 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 <a href="#artistas"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-7 8-7t8 7"/></svg>Artistas</a></div></nav>
 <script src="config.js"></script>
 <script>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SITE='https://www.tattoocollectivebr.com',CAL=SITE+'/calend-rio-de-agendamentos/',ZAP='5511987053363';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SITE='https://www.tattoocollectivebr.com',CAL=SITE+'/calend-rio-de-agendamentos/',ZAP='5511987053363',ZAPCO='5511954197747';
 const A=CONFIG.profissionais;for(const a of Object.values(A))a.v=`<img src="${a.foto}" width="900" height="900" alt="">`;
-const P={dia:['Diária',180,'Um dia inteiro'],sem:['Semanal',600,'7 dias, cerca de R$ 86 por dia'],meia:['Meia bancada',800,'Para trabalhar com os residentes do estúdio'],men:['Residente mensal',1800,'1 mês, cerca de R$ 60 por dia']};
+const P={dia:['Diária',180,'Um dia inteiro'],sem:['Semanal',600,'7 dias, cerca de R$ 86 por dia'],meia:['Meia bancada',800,'Por mês. Você divide a bancada com outro profissional. 2 vagas'],men:['Residente mensal',1800,'Por mês. Uma bancada só sua. 2 vagas']};
 // Promoção do cowork: vale até a data em "ate" e depois o valor normal volta sozinho.
-const PROMO={ate:'2027-01-20',valor:1500,texto:'Promoção até 20 de janeiro. 1 mês, R$ 50 por dia'};if(new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})<=PROMO.ate){P.men[3]=P.men[1];P.men[1]=PROMO.valor;P.men[2]=PROMO.texto}
+const PROMO={ate:'2027-01-20',valor:1500,texto:'Por mês, em promoção até 20 de janeiro. Uma bancada só sua. 2 vagas'};if(new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})<=PROMO.ate){P.men[3]=P.men[1];P.men[1]=PROMO.valor;P.men[2]=PROMO.texto}
 const SEG={'Tatuagem':'diária-tatuador','Micropigmentação':'diária-coworking-micropigmentação','Piercing':'diária-coworking-piercing','Estética facial':'diária-coworking-estética-facial','Estética corporal':'diária-coworking-estética-corporal','Remoção a laser':'diária-coworking-remoção-a-laser'};
-const G={tfoto:['Sim, envio no WhatsApp','Agora não'],lfoto:['Sim, envio no WhatsApp','Agora não'],size:['Até 5 cm','5 a 10 cm','10 a 20 cm','Maior que 20 cm'],period:['Manhã','Tarde','Noite','Tanto faz'],seg:Object.keys(SEG),etype:['Corporativo com flash tattoo','Aluguel do espaço','Workshop','Outro'],fmode:['Catálogo do app','Minha referência','Autoral, na hora'],fimg:['Sim, envio no WhatsApp','Não'],fcolor:['Preto','Colorido','Tanto faz'],guests:['Até 10','11 a 20','21 a 40','Mais de 40']};
+const MODOS={'Cowork':['dia','sem'],'Quero trabalhar no estúdio':['meia','men']};
+const G={modo:Object.keys(MODOS),tfoto:['Sim, envio no WhatsApp','Agora não'],lfoto:['Sim, envio no WhatsApp','Agora não'],size:['Até 5 cm','5 a 10 cm','10 a 20 cm','Maior que 20 cm'],period:['Manhã','Tarde','Noite','Tanto faz'],seg:Object.keys(SEG),etype:['Corporativo com flash tattoo','Aluguel do espaço','Workshop','Outro'],fmode:['Catálogo do app','Minha referência','Autoral, na hora'],fimg:['Sim, envio no WhatsApp','Não'],fcolor:['Preto','Colorido','Tanto faz'],guests:['Até 10','11 a 20','21 a 40','Mais de 40']};
 // Agenda: junta "abertos" e "fechados" do config.js. A data do Laser Day fica fora da agenda de tatuagem do responsável.
 const LASER=CONFIG.laser,FLASH=CONFIG.flash,AGENDA={};
 for(const [k,a] of Object.entries(CONFIG.agenda)){const livres={};for(const [d,h] of Object.entries(a.abertos)){const f=a.fechados[d]||[];if(a.max&&f.length>=a.max||k==LASER.profissional&&d==LASER.data)continue;const l=a.horas.filter(x=>h.includes(x)&&!f.includes(x));if(l.length)livres[d]=l}AGENDA[k]={horas:a.horas,livres}}
@@ -232,7 +235,7 @@ const FL={};CAT.forEach(([g,n,v])=>v.forEach(([k,c])=>{const a=c.split(' '),rows
 const F=['fsz','fone','tref','lplace','lsize','fidea','fref','fmust','fplace','fname','idea','place','name','org','emsg'];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const now=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,br=s=>s.split('-').reverse().join('/'),rs=n=>'R$\u00a0'+n.toLocaleString('pt-BR');
-let S={artist:'dhuann',seg:'Tatuagem',plan:'dia',chairs:1,fmode:'Catálogo do app',fpack:'1',picks:[],serv:'tattoo',open:'prof'},reqs=get('tc-pedidos',[]);const mon={};
+let S={artist:'dhuann',modo:'Cowork',seg:'Tatuagem',plan:'dia',chairs:1,fmode:'Catálogo do app',fpack:'1',picks:[],serv:'tattoo',open:'prof'},reqs=get('tc-pedidos',[]);const mon={};
 const link=(z,t)=>`https://wa.me/${z}?text=${encodeURIComponent(t)}`;
 const press=(k,v,h,x='')=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]==v}"${x}>${h}</button>`;
 const ag=()=>AGENDA[S.artist],vagas=v=>(ag()?.livres[v]||[]),temVaga=()=>Object.keys(ag()?.livres||{}).some(d=>d>=iso(new Date())&&vagas(d).length);
@@ -256,13 +259,13 @@ $('#tsum').textContent=falta(m)||{tattoo:()=>`Orçamento com ${a.n}`+(S.tdate?`,
 $('#tnote').textContent=(ft?'Depois de enviar a mensagem, anexe a foto na conversa. ':img?'Depois de enviar a mensagem, anexe as imagens na conversa. ':'')+(sv=='tattoo'&&!S.tdate?'O valor é informado pelo WhatsApp.':'Este é um pedido. A confirmação é feita pelo WhatsApp.');
 $('#tgo').textContent=sv=='tattoo'?(S.tdate?'Enviar pedido com data':'Pedir orçamento'):'Solicitar pelo WhatsApp';
 go('#tgo',m,a.z,m.length?'':MSG[sv]());
-const tat=S.seg=='Tatuagem',pl=tat?S.plan:'dia',day=pl=='dia',p=P[pl];
-$('#plansF').hidden=!tat;$('#chairsF').hidden=!day;$('#cdl').textContent=day?'Data':'Início desejado';
-m=need({data:S.cdate});const d=`${p[0]} para ${S.seg.toLowerCase()}`+(day?`, ${S.chairs} cadeira${S.chairs>1?'s':''}`:'');
+const est=S.modo!='Cowork',tat=est||S.seg=='Tatuagem',pl=tat?S.plan:'dia',day=pl=='dia',p=P[pl];
+$('#cwT').textContent=est?'Trabalhe no estúdio':'Sua cadeira no cowork';$('#cwP').textContent=est?'Um espaço fixo, ao lado dos residentes. Das 8h à meia-noite, de segunda a sábado.':'Use o dia inteiro, das 8h à meia-noite, com quantos clientes quiser. De segunda a sábado.';$('#segF').hidden=est;$('#plansF').hidden=!tat;$('#chairsF').hidden=!day;$('#cdl').textContent=day?'Data':'Início desejado';
+m=need({data:S.cdate});const d=(est?`${p[0]} no estúdio`:`${p[0]} para ${S.seg.toLowerCase()}`)+(day?`, ${S.chairs} cadeira${S.chairs>1?'s':''}`:'');
 $('#csum').textContent=d+(S.cdate?`, ${day?'dia':'a partir de'} ${br(S.cdate)}.`:'. Escolha a data.');
 $('#ctot').textContent=tat?rs(p[1]*(day?S.chairs:1)):'Valor sob consulta';
-const meia=pl=='meia';$('#csite').hidden=meia;$('#cgo').textContent=meia?'Tenho interesse':'Confirmar pelo WhatsApp';$('#csite').href=day?CAL+encodeURIComponent(SEG[S.seg]):SITE+'/pricing-plans/list';$('#csite').textContent=day?'Reservar no site':'Comprar plano no site';
-go('#cgo',m,ZAP,m.length?'':meia?`Olá! Tenho interesse na meia bancada para trabalhar no Tattoo Collective.\n\nInício desejado: ${br(S.cdate)}\nValor: ${rs(p[1])}\n\nPode me passar os detalhes?`:`Olá! Quero reservar o cowork.\n\n${d}\n${day?'Data':'Início'}: ${br(S.cdate)}${tat?'\nTotal: '+$('#ctot').textContent:'\nPode me passar o valor?'}`);
+$('#cgo').textContent=est?'Tenho interesse':'Confirmar pelo WhatsApp';$('#csite').href=day?CAL+encodeURIComponent(SEG[S.seg]):SITE+'/trabalhar-no-studio#'+(est?'estudio':'cowork');$('#csite').textContent=day?'Reservar no site':'Comprar plano no site';
+go('#cgo',m,ZAPCO,m.length?'':est?`Olá! Tenho interesse em trabalhar no Tattoo Collective.\n\nPlano: ${p[0]}, ${rs(p[1])} por mês\nInício desejado: ${br(S.cdate)}\n\nAinda tem vaga?`:`Olá! Quero reservar o cowork.\n\n${d}\n${day?'Data':'Início'}: ${br(S.cdate)}${tat?'\nTotal: '+$('#ctot').textContent:'\nPode me passar o valor?'}`);
 m=need({tipo:S.etype,convidados:S.guests,data:S.edate,nome:tx('org')});
 $('#esum').textContent=falta(m)||`${S.etype}, ${br(S.edate)}, ${S.guests.toLowerCase()} convidados.`;
 go('#ego',m,ZAP,m.length?'':`Olá! Sou ${tx('org')} e quero um orçamento de evento.\n\nTipo: ${S.etype}\nData prevista: ${br(S.edate)}\nConvidados: ${S.guests}${tx('emsg')?'\nDetalhes: '+tx('emsg'):''}`);
@@ -325,7 +328,7 @@ const n=$('#agN');n.hidden=!a;if(a){const ok=temVaga();n.firstElementChild.textC
 $('#fpacks').innerHTML=FLASH.opcoes.map(o=>press('fpack',o.id,`<b>${o.nome}</b><small>${o.texto.replaceAll('R$ ','R$\u00a0')}</small><span class="pv">${o.aPartir?'<small>a partir de</small>':''}<strong>${rs(o.valor)}</strong></span>`)).join('');
 $('#fpick').innerHTML=FLASH.profissionais.map(k=>press('fart',k,A[k].v+`<span class="nm">${A[k].n}</span><span class="esc">${S.fart==k?'Selecionado':'Selecionar'}</span>`)).join('');
 $('#fhs').innerHTML=S.fart?fLivres(S.fart).map(h=>press('fhora',h,h)).join(''):'';
-$('#plans').innerHTML=Object.entries(P).map(([k,p])=>press('plan',k,`<b>${p[0]}</b><small>${p[2]}</small><strong>${p[3]?`<s style="font-size:.62em;font-weight:500;opacity:.65">${rs(p[3])}</s> `:''}${rs(p[1])}</strong>`)).join('');
+$('#plans').innerHTML=Object.entries(P).filter(([k])=>MODOS[S.modo].includes(k)).map(([k,p])=>press('plan',k,`<b>${p[0]}</b><small>${p[2]}</small><strong>${p[3]?`<s style="font-size:.62em;font-weight:500;opacity:.65">${rs(p[3])}</s> `:''}${rs(p[1])}</strong>`)).join('');
 const c='<svg viewBox="0 0 260 230" aria-hidden="true"><use href="#ch"/></svg>';$('#chairs').innerHTML=press('chairs',1,c+'1 cadeira')+press('chairs',2,`<span style="display:flex">${c+c}</span>2 cadeiras`);
 $$('[data-c]').forEach(cal);passos();tray();orc();sums();put('tc-rascunho',S)}
 $('#arts').innerHTML=Object.entries(A).map(([k,a])=>`<article class="art">${a.v.replace('alt=""',`alt="Foto de ${a.n}"`)}<h2>${a.n}</h2><p><b>${a.s}</b></p><p class="mut">${a.b}</p><button class="btn" type="button" data-book="${k}">Agendar com ${a.n.split(' ')[0]}</button><div class="two"><a class="btn o" href="${SITE+a.p}">Portfólio</a><a class="btn o" href="https://instagram.com/${a.i}">Instagram</a></div></article>`).join('');
@@ -351,7 +354,7 @@ go('#ogo',m,a.z,m.length?'':`Olá, ${n}! Vi meu orçamento no aplicativo e quero
 function view(){let h=location.hash.slice(1);if(h.startsWith('orc-')){const c=h.slice(4).replace(/[^a-z0-9]/g,'');h='orcamento';abreOrc(c)}else if(h=='orcamento')h='';if(h=='inauguracao'&&!EV())h='';const id=$$('.view').some(v=>v.id==h)?h:'inicio';$$('.view').forEach(v=>v.classList.toggle('on',v.id==id));$$('nav a').forEach(a=>a.hash=='#'+({inauguracao:'inicio',laser:'inicio'}[id]||id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',view);
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
-if(d.k){const antes=S.open;{if(d.k=='artist'&&d.v!=S.artist){delete S.tdate;delete S.period;delete mon.tdate}if(d.k=='fart'&&d.v!=S.fart)delete S.fhora;if(d.k=='tdate'&&S.tdate!=d.v)delete S.period;if(d.k=='odate'&&S.odate!=d.v)delete S.ohora;S[d.k]=d.k=='chairs'?+d.v:d.v;if(d.k=='artist'){S.pOk=true;S.open=proxima()}if(d.k=='lhora')S.open='dados'}draw();if(S.open!=antes)irPasso();else if(d.k=='tdate'||d.k=='fart'||d.k=='odate')$({fart:'#fhF',odate:'#oH'}[d.k]||'#hrs').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});[...document.querySelectorAll(`[data-k="${d.k}"]`)].find(b=>b.dataset.v==d.v&&(pop(b),b.focus({preventScroll:true}),true))}
+if(d.k){const antes=S.open;{if(d.k=='artist'&&d.v!=S.artist){delete S.tdate;delete S.period;delete mon.tdate}if(d.k=='fart'&&d.v!=S.fart)delete S.fhora;if(d.k=='tdate'&&S.tdate!=d.v)delete S.period;if(d.k=='odate'&&S.odate!=d.v)delete S.ohora;S[d.k]=d.k=='chairs'?+d.v:d.v;if(d.k=='modo')S.plan=MODOS[d.v][0];if(d.k=='artist'){S.pOk=true;S.open=proxima()}if(d.k=='lhora')S.open='dados'}draw();if(S.open!=antes)irPasso();else if(d.k=='tdate'||d.k=='fart'||d.k=='odate')$({fart:'#fhF',odate:'#oH'}[d.k]||'#hrs').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});[...document.querySelectorAll(`[data-k="${d.k}"]`)].find(b=>b.dataset.v==d.v&&(pop(b),b.focus({preventScroll:true}),true))}
 else if(d.stk){add(d.stk);boom(t,50);setTimeout(()=>{location.hash='flash';setTimeout(()=>$('#trayF').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'}),80)},calm?0:480)}
 else if(d.pick){pop(t);const i=S.picks.indexOf(d.pick);if(i>=0){S.picks.splice(i,1);draw()}else add(d.pick)}
 else if(d.m){const m=mon[d.ck];mon[d.ck]=new Date(m.getFullYear(),m.getMonth()+ +d.m,1);cal($(`[data-c=${d.ck}]`))}
@@ -360,8 +363,9 @@ else if(t.id=='semD'){delete S.tdate;delete S.period;draw()}
 else if(d.tab){if(S.serv!='tattoo'){servico('tattoo');draw()}}
 else if(d.serv){servico(d.serv);draw()}
 else if(d.slide){$('#car').children[d.slide].scrollIntoView({block:'nearest',inline:'start',behavior:calm?'auto':'smooth'})}
+else if(d.modo){S.modo=d.modo;S.plan=MODOS[d.modo][0];draw()}
 else if(d.book){S.serv='tattoo';if(S.artist!=d.book){delete S.tdate;delete S.period;delete mon.tdate}S.artist=d.book;S.pOk=true;S.open=proxima();draw();location.hash='agendar'}
-else if(t._r){boom(t,110);const T={tgo:{tattoo:S.tdate?['Tatuagem com '+A[S.artist].n,'tdate']:['Orçamento com '+A[S.artist].n],laser:['Avaliação de laser'],laserday:['Laser Day, avaliação','ld']}[S.serv],cgo:['Cowork, '+S.seg.toLowerCase(),'cdate'],fgo:['Flash tattoo com '+(A[S.fart]||{}).n,FLASH.data>=iso(new Date())?'fd':null],ogo:['Orçamento com '+(A[Q?.profissional]||{}).n,'odate'],ego:['Evento, '+(S.etype||'').toLowerCase(),'edate']}[t.id];const r={t:T[0],d:(T[1]?'Para '+br(T[1]=='fd'?FLASH.data:T[1]=='ld'?LASER.data:S[T[1]])+(T[1]=='tdate'?' às '+S.period:T[1]=='odate'?' às '+S.ohora:T[1]=='ld'&&S.lhora?' às '+S.lhora:T[1]=='fd'?' às '+S.fhora:'')+', aguardando':'Aguardando')+' confirmação no WhatsApp'};reqs=[r,...reqs.filter(q=>q.t!=r.t||q.d!=r.d)].slice(0,20);put('tc-pedidos',reqs);list()}});
+else if(t._r){boom(t,110);const T={tgo:{tattoo:S.tdate?['Tatuagem com '+A[S.artist].n,'tdate']:['Orçamento com '+A[S.artist].n],laser:['Avaliação de laser'],laserday:['Laser Day, avaliação','ld']}[S.serv],cgo:[S.modo=='Cowork'?'Cowork, '+S.seg.toLowerCase():P[S.plan][0]+' no estúdio','cdate'],fgo:['Flash tattoo com '+(A[S.fart]||{}).n,FLASH.data>=iso(new Date())?'fd':null],ogo:['Orçamento com '+(A[Q?.profissional]||{}).n,'odate'],ego:['Evento, '+(S.etype||'').toLowerCase(),'edate']}[t.id];const r={t:T[0],d:(T[1]?'Para '+br(T[1]=='fd'?FLASH.data:T[1]=='ld'?LASER.data:S[T[1]])+(T[1]=='tdate'?' às '+S.period:T[1]=='odate'?' às '+S.ohora:T[1]=='ld'&&S.lhora?' às '+S.lhora:T[1]=='fd'?' às '+S.fhora:'')+', aguardando':'Aguardando')+' confirmação no WhatsApp'};reqs=[r,...reqs.filter(q=>q.t!=r.t||q.d!=r.d)].slice(0,20);put('tc-pedidos',reqs);list()}});
 F.forEach(f=>$('#'+f).addEventListener('input',e=>{S[f]=e.target.value;sums();put('tc-rascunho',S)}));
 const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).format(now);$('#open').textContent=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'America/Sao_Paulo'}).format(now)=='Sun'?'Domingo, só eventos':hr>=8?'Aberto até 0h':'Abre às 8h';
 const start=d=>{Object.assign(S,get('tc-rascunho',{}),d?.S||{});for(const k of['tdate','cdate','edate'])if(S[k]<iso(new Date()))delete S[k];if(S.cdate&&!new Date(S.cdate+'T12:00').getDay())delete S.cdate;F.forEach(f=>$('#'+f).value=S[f]||'');if(!A[S.artist])S.artist='dhuann';S.picks=(S.picks||[]).filter(k=>FL[k]);draw();gal();list();view()};
