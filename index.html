@@ -214,7 +214,9 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SITE='https://www.tattoocollectivebr.com',CAL=SITE+'/calend-rio-de-agendamentos/',ZAP='5511987053363';
 const A=CONFIG.profissionais;for(const a of Object.values(A))a.v=`<img src="${a.foto}" width="900" height="900" alt="">`;
-const P={dia:['Diária',180,'Um dia inteiro'],sem:['Semanal',600,'7 dias, cerca de R$ 86 por dia'],qui:['Quinzenal',1000,'15 dias, cerca de R$ 67 por dia'],men:['Mensal',1800,'1 mês, cerca de R$ 60 por dia']};
+const P={dia:['Diária',180,'Um dia inteiro'],sem:['Semanal',600,'7 dias, cerca de R$ 86 por dia'],meia:['Meia bancada',800,'Para trabalhar com os residentes do estúdio'],men:['Residente mensal',1800,'1 mês, cerca de R$ 60 por dia']};
+// Promoção do cowork: vale até a data em "ate" e depois o valor normal volta sozinho.
+const PROMO={ate:'2027-01-20',valor:1500,texto:'Promoção até 20 de janeiro. 1 mês, R$ 50 por dia'};if(new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})<=PROMO.ate){P.men[3]=P.men[1];P.men[1]=PROMO.valor;P.men[2]=PROMO.texto}
 const SEG={'Tatuagem':'diária-tatuador','Micropigmentação':'diária-coworking-micropigmentação','Piercing':'diária-coworking-piercing','Estética facial':'diária-coworking-estética-facial','Estética corporal':'diária-coworking-estética-corporal','Remoção a laser':'diária-coworking-remoção-a-laser'};
 const G={tfoto:['Sim, envio no WhatsApp','Agora não'],lfoto:['Sim, envio no WhatsApp','Agora não'],size:['Até 5 cm','5 a 10 cm','10 a 20 cm','Maior que 20 cm'],period:['Manhã','Tarde','Noite','Tanto faz'],seg:Object.keys(SEG),etype:['Corporativo com flash tattoo','Aluguel do espaço','Workshop','Outro'],fmode:['Catálogo do app','Minha referência','Autoral, na hora'],fimg:['Sim, envio no WhatsApp','Não'],fcolor:['Preto','Colorido','Tanto faz'],guests:['Até 10','11 a 20','21 a 40','Mais de 40']};
 // Agenda: junta "abertos" e "fechados" do config.js. A data do Laser Day fica fora da agenda de tatuagem do responsável.
@@ -259,8 +261,8 @@ $('#plansF').hidden=!tat;$('#chairsF').hidden=!day;$('#cdl').textContent=day?'Da
 m=need({data:S.cdate});const d=`${p[0]} para ${S.seg.toLowerCase()}`+(day?`, ${S.chairs} cadeira${S.chairs>1?'s':''}`:'');
 $('#csum').textContent=d+(S.cdate?`, ${day?'dia':'a partir de'} ${br(S.cdate)}.`:'. Escolha a data.');
 $('#ctot').textContent=tat?rs(p[1]*(day?S.chairs:1)):'Valor sob consulta';
-$('#csite').href=day?CAL+encodeURIComponent(SEG[S.seg]):SITE+'/pricing-plans/list';$('#csite').textContent=day?'Reservar no site':'Comprar plano no site';
-go('#cgo',m,ZAP,m.length?'':`Olá! Quero reservar o cowork.\n\n${d}\n${day?'Data':'Início'}: ${br(S.cdate)}${tat?'\nTotal: '+$('#ctot').textContent:'\nPode me passar o valor?'}`);
+const meia=pl=='meia';$('#csite').hidden=meia;$('#cgo').textContent=meia?'Tenho interesse':'Confirmar pelo WhatsApp';$('#csite').href=day?CAL+encodeURIComponent(SEG[S.seg]):SITE+'/pricing-plans/list';$('#csite').textContent=day?'Reservar no site':'Comprar plano no site';
+go('#cgo',m,ZAP,m.length?'':meia?`Olá! Tenho interesse na meia bancada para trabalhar no Tattoo Collective.\n\nInício desejado: ${br(S.cdate)}\nValor: ${rs(p[1])}\n\nPode me passar os detalhes?`:`Olá! Quero reservar o cowork.\n\n${d}\n${day?'Data':'Início'}: ${br(S.cdate)}${tat?'\nTotal: '+$('#ctot').textContent:'\nPode me passar o valor?'}`);
 m=need({tipo:S.etype,convidados:S.guests,data:S.edate,nome:tx('org')});
 $('#esum').textContent=falta(m)||`${S.etype}, ${br(S.edate)}, ${S.guests.toLowerCase()} convidados.`;
 go('#ego',m,ZAP,m.length?'':`Olá! Sou ${tx('org')} e quero um orçamento de evento.\n\nTipo: ${S.etype}\nData prevista: ${br(S.edate)}\nConvidados: ${S.guests}${tx('emsg')?'\nDetalhes: '+tx('emsg'):''}`);
@@ -323,7 +325,7 @@ const n=$('#agN');n.hidden=!a;if(a){const ok=temVaga();n.firstElementChild.textC
 $('#fpacks').innerHTML=FLASH.opcoes.map(o=>press('fpack',o.id,`<b>${o.nome}</b><small>${o.texto.replaceAll('R$ ','R$\u00a0')}</small><span class="pv">${o.aPartir?'<small>a partir de</small>':''}<strong>${rs(o.valor)}</strong></span>`)).join('');
 $('#fpick').innerHTML=FLASH.profissionais.map(k=>press('fart',k,A[k].v+`<span class="nm">${A[k].n}</span><span class="esc">${S.fart==k?'Selecionado':'Selecionar'}</span>`)).join('');
 $('#fhs').innerHTML=S.fart?fLivres(S.fart).map(h=>press('fhora',h,h)).join(''):'';
-$('#plans').innerHTML=Object.entries(P).map(([k,p])=>press('plan',k,`<b>${p[0]}</b><small>${p[2]}</small><strong>${rs(p[1])}</strong>`)).join('');
+$('#plans').innerHTML=Object.entries(P).map(([k,p])=>press('plan',k,`<b>${p[0]}</b><small>${p[2]}</small><strong>${p[3]?`<s style="font-size:.62em;font-weight:500;opacity:.65">${rs(p[3])}</s> `:''}${rs(p[1])}</strong>`)).join('');
 const c='<svg viewBox="0 0 260 230" aria-hidden="true"><use href="#ch"/></svg>';$('#chairs').innerHTML=press('chairs',1,c+'1 cadeira')+press('chairs',2,`<span style="display:flex">${c+c}</span>2 cadeiras`);
 $$('[data-c]').forEach(cal);passos();tray();orc();sums();put('tc-rascunho',S)}
 $('#arts').innerHTML=Object.entries(A).map(([k,a])=>`<article class="art">${a.v.replace('alt=""',`alt="Foto de ${a.n}"`)}<h2>${a.n}</h2><p><b>${a.s}</b></p><p class="mut">${a.b}</p><button class="btn" type="button" data-book="${k}">Agendar com ${a.n.split(' ')[0]}</button><div class="two"><a class="btn o" href="${SITE+a.p}">Portfólio</a><a class="btn o" href="https://instagram.com/${a.i}">Instagram</a></div></article>`).join('');
