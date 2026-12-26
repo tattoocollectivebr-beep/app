@@ -75,7 +75,7 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 <a href="#eventos"><span><b>Realizar um evento</b><small>Espaço e flash tattoo para sua empresa</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a>
 <a href="#artistas"><span><b>Conhecer os artistas</b><small>Dhuann Rosembach e Gui Afonso</small></span><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></a></div>
 <div class="stack2"><h2>Meus pedidos</h2><div id="reqs" class="stack2"></div></div>
-<div class="stack2"><h2>Como chegar</h2><p>Edifício Beta Trade, 1º andar, sala 11<br>Rua Caldas Novas, 50, Bethaville I<br>Barueri, SP, 06404-301</p><p class="mut">Todos os dias, das 8h à meia-noite.</p>
+<div class="stack2"><h2>Como chegar</h2><p>Edifício Beta Trade, 1º andar, sala 11<br>Rua Caldas Novas, 50, Bethaville I<br>Barueri, SP, 06404-301</p><p class="mut">Segunda a sábado, das 8h à meia-noite. Domingo, só eventos e agenda dos artistas.</p>
 <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Rua+Caldas+Novas+50+Barueri+SP">Abrir no mapa</a><a class="btn o" href="https://instagram.com/tattoocollectivebr">Instagram do estúdio</a></div>
 </section>
 
@@ -115,7 +115,7 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 </div></section>
 
 <style>.chairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chairs button{border:1px solid var(--line);border-radius:8px;background:#6d4329;color:var(--ink);padding:12px 8px;font:600 16px var(--f);cursor:pointer}.chairs svg{height:92px;max-width:100%;display:block;margin:auto}.plans{display:grid;gap:8px}.plans button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:16px/1.4 var(--f);cursor:pointer}.plans strong{font-size:22px;font-weight:600;grid-row:1/3;grid-column:2}.plans [aria-pressed=true] small{color:#444}ul{margin:0;padding-left:20px}li{margin-bottom:6px}</style>
-<section class="view" id="cowork"><div class="stack2"><h1>Sua cadeira no cowork</h1><p class="mut">Use o dia inteiro, das 8h à meia-noite, com quantos clientes quiser.</p></div>
+<section class="view" id="cowork"><div class="stack2"><h1>Sua cadeira no cowork</h1><p class="mut">Use o dia inteiro, das 8h à meia-noite, com quantos clientes quiser. De segunda a sábado.</p></div>
 <fieldset><legend>Sua área</legend><div class="chips" data-g="seg"></div></fieldset>
 <fieldset id="plansF"><legend>Plano</legend><div class="plans" id="plans"></div></fieldset>
 <fieldset id="chairsF"><legend>Quantas cadeiras</legend><div class="chairs" id="chairs"></div></fieldset>
@@ -239,7 +239,7 @@ function ajusta(){if(!FP())S.fpack=FLASH.opcoes[0].id;if(!G.fmode.includes(S.fmo
 let Q=null;const agk=k=>k=='tdate'?ag():k=='odate'&&Q?AGENDA[Q.profissional]:null,vk=(k,v)=>agk(k)?.livres[v]||[];
 function cal(el){const k=el.dataset.c,P1=agk(k)&&Object.keys(agk(k).livres).sort().find(d=>d>=iso(new Date())&&vk(k,d).length),m0=S[k]||P1,m=mon[k]??=m0?new Date(+m0.slice(0,4),+m0.slice(5,7)-1,1):new Date(now.getFullYear(),now.getMonth(),1),y=m.getFullYear(),q=m.getMonth(),t=iso(new Date());
 let h=`<header><button type="button" data-m="-1" data-ck="${k}" aria-label="Mês anterior"${iso(m).slice(0,7)<=t.slice(0,7)?' disabled':''}>‹</button><span>${m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</span><button type="button" data-m="1" data-ck="${k}" aria-label="Próximo mês">›</button></header><div class="days">`+['D','S','T','Q','Q','S','S'].map(d=>`<small>${d}</small>`).join('')+'<i></i>'.repeat(m.getDay());
-for(let d=1,n=new Date(y,q+1,0).getDate();d<=n;d++){const v=iso(new Date(y,q,d));const A1=agk(k);h+=press(k,v,d,v<t||A1&&!vk(k,v).length?' disabled':A1?' class="livre"':'')}el.innerHTML=h+'</div>'}
+for(let d=1,n=new Date(y,q+1,0).getDate();d<=n;d++){const v=iso(new Date(y,q,d));const A1=agk(k);h+=press(k,v,d,v<t||k=='cdate'&&!new Date(y,q,d).getDay()||A1&&!vk(k,v).length?' disabled':A1?' class="livre"':'')}el.innerHTML=h+'</div>'}
 function go(id,miss,z,t){const a=$(id);a.setAttribute('aria-disabled',!!miss.length);if(miss.length){a.removeAttribute('href');a._r=null}else{a.href=link(z,t);a._r=t}}
 const need=o=>Object.entries(o).filter(([,v])=>!v).map(([k])=>k),falta=m=>m.length?'Falta preencher: '+m.join(', ')+'.':'';
 function sums(){
@@ -361,7 +361,7 @@ else if(d.slide){$('#car').children[d.slide].scrollIntoView({block:'nearest',inl
 else if(d.book){S.serv='tattoo';if(S.artist!=d.book){delete S.tdate;delete S.period;delete mon.tdate}S.artist=d.book;S.pOk=true;S.open=proxima();draw();location.hash='agendar'}
 else if(t._r){boom(t,110);const T={tgo:{tattoo:S.tdate?['Tatuagem com '+A[S.artist].n,'tdate']:['Orçamento com '+A[S.artist].n],laser:['Avaliação de laser'],laserday:['Laser Day, avaliação','ld']}[S.serv],cgo:['Cowork, '+S.seg.toLowerCase(),'cdate'],fgo:['Flash tattoo com '+(A[S.fart]||{}).n,FLASH.data>=iso(new Date())?'fd':null],ogo:['Orçamento com '+(A[Q?.profissional]||{}).n,'odate'],ego:['Evento, '+(S.etype||'').toLowerCase(),'edate']}[t.id];const r={t:T[0],d:(T[1]?'Para '+br(T[1]=='fd'?FLASH.data:T[1]=='ld'?LASER.data:S[T[1]])+(T[1]=='tdate'?' às '+S.period:T[1]=='odate'?' às '+S.ohora:T[1]=='ld'&&S.lhora?' às '+S.lhora:T[1]=='fd'?' às '+S.fhora:'')+', aguardando':'Aguardando')+' confirmação no WhatsApp'};reqs=[r,...reqs.filter(q=>q.t!=r.t||q.d!=r.d)].slice(0,20);put('tc-pedidos',reqs);list()}});
 F.forEach(f=>$('#'+f).addEventListener('input',e=>{S[f]=e.target.value;sums();put('tc-rascunho',S)}));
-const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).format(now);$('#open').textContent=hr>=8?'Aberto até 0h':'Abre às 8h';
-const start=d=>{Object.assign(S,get('tc-rascunho',{}),d?.S||{});for(const k of['tdate','cdate','edate'])if(S[k]<iso(new Date()))delete S[k];F.forEach(f=>$('#'+f).value=S[f]||'');if(!A[S.artist])S.artist='dhuann';S.picks=(S.picks||[]).filter(k=>FL[k]);draw();gal();list();view()};
+const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).format(now);$('#open').textContent=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'America/Sao_Paulo'}).format(now)=='Sun'?'Domingo, só eventos':hr>=8?'Aberto até 0h':'Abre às 8h';
+const start=d=>{Object.assign(S,get('tc-rascunho',{}),d?.S||{});for(const k of['tdate','cdate','edate'])if(S[k]<iso(new Date()))delete S[k];if(S.cdate&&!new Date(S.cdate+'T12:00').getDay())delete S.cdate;F.forEach(f=>$('#'+f).value=S[f]||'');if(!A[S.artist])S.artist='dhuann';S.picks=(S.picks||[]).filter(k=>FL[k]);draw();gal();list();view()};
 start();window.claude?.hot?.snapshot?.(()=>({S}));window.claude?.hot?.ready?.(start);
 }</script></body></html>
