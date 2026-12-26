@@ -214,11 +214,11 @@ nav a[aria-current] svg{animation:tab .55s cubic-bezier(.3,1.8,.5,1)}
 <a href="#artistas"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-7 8-7t8 7"/></svg>Artistas</a></div></nav>
 <script src="config.js"></script>
 <script>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SITE='https://www.tattoocollectivebr.com',CAL=SITE+'/calend-rio-de-agendamentos/',ZAP='5511987053363',ZAPCO='5511954197747';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SITE='https://www.tattoocollectivebr.com',CAL=SITE+'/calend-rio-de-agendamentos/',ZAP='5511954197747';
 const A=CONFIG.profissionais;for(const a of Object.values(A))a.v=`<img src="${a.foto}" width="900" height="900" alt="">`;
-const P={dia:['Diária',180,'Um dia inteiro'],sem:['Semanal',600,'7 dias, cerca de R$ 86 por dia'],meia:['Meia bancada',800,'Por mês. Você divide a bancada com outro profissional. 2 vagas'],men:['Residente mensal',1800,'Por mês. Uma bancada só sua. 2 vagas']};
+const P={dia:['Diária',180,'Um dia inteiro'],sem:['Semanal',600,'7 dias, cerca de R$ 86 por dia'],meia:['Meia bancada',800,'Por mês. Você divide a bancada com outro profissional. 2 vagas'],men:['Residente mensal',1800,'Por mês. Reserve seus dias na agenda. 2 vagas']};
 // Promoção do cowork: vale até a data em "ate" e depois o valor normal volta sozinho.
-const PROMO={ate:'2027-01-20',valor:1500,texto:'Por mês, em promoção até 20 de janeiro. Uma bancada só sua. 2 vagas'};if(new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})<=PROMO.ate){P.men[3]=P.men[1];P.men[1]=PROMO.valor;P.men[2]=PROMO.texto}
+const PROMO={ate:'2027-01-20',valor:1500,texto:'Por mês, em promoção até 20 de janeiro. Reserve seus dias na agenda. 2 vagas'};if(new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})<=PROMO.ate){P.men[3]=P.men[1];P.men[1]=PROMO.valor;P.men[2]=PROMO.texto}
 const SEG={'Tatuagem':'diária-tatuador','Micropigmentação':'diária-coworking-micropigmentação','Piercing':'diária-coworking-piercing','Estética facial':'diária-coworking-estética-facial','Estética corporal':'diária-coworking-estética-corporal','Remoção a laser':'diária-coworking-remoção-a-laser'};
 const MODOS={'Cowork':['dia','sem'],'Quero trabalhar no estúdio':['meia','men']};
 const G={modo:Object.keys(MODOS),tfoto:['Sim, envio no WhatsApp','Agora não'],lfoto:['Sim, envio no WhatsApp','Agora não'],size:['Até 5 cm','5 a 10 cm','10 a 20 cm','Maior que 20 cm'],period:['Manhã','Tarde','Noite','Tanto faz'],seg:Object.keys(SEG),etype:['Corporativo com flash tattoo','Aluguel do espaço','Workshop','Outro'],fmode:['Catálogo do app','Minha referência','Autoral, na hora'],fimg:['Sim, envio no WhatsApp','Não'],fcolor:['Preto','Colorido','Tanto faz'],guests:['Até 10','11 a 20','21 a 40','Mais de 40']};
@@ -265,7 +265,7 @@ m=need({data:S.cdate});const d=(est?`${p[0]} no estúdio`:`${p[0]} para ${S.seg.
 $('#csum').textContent=d+(S.cdate?`, ${day?'dia':'a partir de'} ${br(S.cdate)}.`:'. Escolha a data.');
 $('#ctot').textContent=tat?rs(p[1]*(day?S.chairs:1)):'Valor sob consulta';
 $('#cgo').textContent=est?'Tenho interesse':'Confirmar pelo WhatsApp';$('#csite').href=day?CAL+encodeURIComponent(SEG[S.seg]):SITE+'/trabalhar-no-studio#'+(est?'estudio':'cowork');$('#csite').textContent=day?'Reservar no site':'Comprar plano no site';
-go('#cgo',m,ZAPCO,m.length?'':est?`Olá! Tenho interesse em trabalhar no Tattoo Collective.\n\nPlano: ${p[0]}, ${rs(p[1])} por mês\nInício desejado: ${br(S.cdate)}\n\nAinda tem vaga?`:`Olá! Quero reservar o cowork.\n\n${d}\n${day?'Data':'Início'}: ${br(S.cdate)}${tat?'\nTotal: '+$('#ctot').textContent:'\nPode me passar o valor?'}`);
+go('#cgo',m,ZAP,m.length?'':est?`Olá! Tenho interesse em trabalhar no Tattoo Collective.\n\nPlano: ${p[0]}, ${rs(p[1])} por mês\nInício desejado: ${br(S.cdate)}\n\nAinda tem vaga?`:`Olá! Quero reservar o cowork.\n\n${d}\n${day?'Data':'Início'}: ${br(S.cdate)}${tat?'\nTotal: '+$('#ctot').textContent:'\nPode me passar o valor?'}`);
 m=need({tipo:S.etype,convidados:S.guests,data:S.edate,nome:tx('org')});
 $('#esum').textContent=falta(m)||`${S.etype}, ${br(S.edate)}, ${S.guests.toLowerCase()} convidados.`;
 go('#ego',m,ZAP,m.length?'':`Olá! Sou ${tx('org')} e quero um orçamento de evento.\n\nTipo: ${S.etype}\nData prevista: ${br(S.edate)}\nConvidados: ${S.guests}${tx('emsg')?'\nDetalhes: '+tx('emsg'):''}`);
