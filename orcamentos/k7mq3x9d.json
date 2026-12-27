@@ -1,0 +1,25 @@
+{
+ "profissional": "dhuann",
+ "situacao": "aberto",
+ "texto": "Veja o valor, escolha a data e reserve seu horário por aqui.",
+ "opcoes": [
+  {
+   "id": "a",
+   "nome": "Onça com botânica",
+   "texto": "Nas costas, até 40 cm",
+   "valor": 1500
+  },
+  {
+   "id": "p",
+   "nome": "Onça com botânica, com pagamento antecipado",
+   "texto": "Nas costas, até 40 cm. Você economiza R$ 700",
+   "valor": 800,
+   "de": 1500,
+   "desconto": true,
+   "antecipado": true,
+   "ate": "2026-12-30"
+  }
+ ],
+ "sinal": 50,
+ "observacaoDesconto": "Condição válida para pagamento antecipado até 30 de dezembro, no Pix ou no link de crédito."
+}
