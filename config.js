@@ -22,7 +22,9 @@ const CONFIG={
     ]},
 
   // Laser Day das 9h às 16h (16h encerra). "horas" são todos os horários. Os que estão em "fechados" aparecem apagados, sem poder marcar. Vazio: o cliente envia o pedido e o horário é combinado no WhatsApp.
-  laser:{data:'2027-01-10', preco:200, profissional:'dhuann', horas:['9h', '9h30', '10h', '10h30', '11h', '11h30', '12h', '12h30', '13h', '13h30', '14h', '14h30', '15h', '15h30'], fechados:['10h', '10h30', '14h30', '15h']},
+  laser:{data:'2027-01-10', preco:200, profissional:'dhuann', horas:['9h', '9h30', '10h', '10h30', '11h', '11h30', '12h', '12h30', '13h', '13h30', '14h', '14h30', '15h', '15h30'], fechados:['10h', '10h30', '14h30', '15h'],
+    // Sinal para reservar. Depois da data em "pagamentoAte" o botão de pagar some e o cliente recebe o link pelo WhatsApp: para renovar, troque o link e a data.
+    sinal:80, pagamento:'https://checkout.nubank.com.br/lZqZVpRPMda6q6nc', pagamentoAte:'2026-12-30'},
 
   // Imagem do sol que gira no botão "Quer ganhar um desconto?" dos orçamentos. Vazio: usa o desenho padrão.
   logoSol:'sol.webp',
