@@ -8,7 +8,7 @@ const CONFIG={
     {titulo:'Flash Tattoo', quando:'17 de janeiro', texto:'Um flash a partir de R$ 150 ou dois por R$ 250.',
       botao:'Garantir meu flash', destino:'flash', imagem:'campanhas/flash.webp', fundo:'#ff6a45', letra:'#23100a', ate:'2027-01-17'},
     {titulo:'Laser Day', quando:'10 de janeiro', texto:'Remoção de tatuagens com sessões a partir de R$ 200.',
-      botao:'Agendar avaliação', destino:'laser', imagem:'campanhas/laser.webp', fundo:'#17301f', letra:'#f4f1ea', ate:'2027-01-10'},
+      botao:'Agendar remoção', destino:'laser', imagem:'campanhas/laser.webp', fundo:'#17301f', letra:'#f4f1ea', ate:'2027-01-10'},
   ],
 
   // Flash day. "fim" é a hora de encerrar: o último horário fica um "intervalo" (em minutos) antes. Horários, separados por profissional.
@@ -21,8 +21,8 @@ const CONFIG={
       {id:'maior', nome:'1 tatuagem maior', texto:'Trabalhos que custam em média R$ 400', valor:250, qtd:1},
     ]},
 
-  // Laser Day das 9h às 16h (16h encerra). "horas" são os horários livres. Para fechar um: fechados:['9h']. Vazio: o cliente envia o pedido e o horário é combinado no WhatsApp.
-  laser:{data:'2027-01-10', preco:200, profissional:'dhuann', horas:['9h', '10h', '11h', '12h', '13h', '14h', '15h'], fechados:[]},
+  // Laser Day das 9h às 16h (16h encerra). "horas" são todos os horários. Os que estão em "fechados" aparecem apagados, sem poder marcar. Vazio: o cliente envia o pedido e o horário é combinado no WhatsApp.
+  laser:{data:'2027-01-10', preco:200, profissional:'dhuann', horas:['9h', '9h30', '10h', '10h30', '11h', '11h30', '12h', '12h30', '13h', '13h30', '14h', '14h30', '15h', '15h30'], fechados:['10h', '10h30', '14h30', '15h']},
 
   // Imagem do sol que gira no botão "Quer ganhar um desconto?" dos orçamentos. Vazio: usa o desenho padrão.
   logoSol:'sol.webp',
