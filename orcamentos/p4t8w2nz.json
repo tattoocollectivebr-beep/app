@@ -10,5 +10,8 @@
    "valor": 250
   }
  ],
- "sinal": 50
+ "sinal": 50,
+ "pagamento": "https://checkout.nubank.com.br/AAra7JKG3Ha6q6nc",
+ "pagamentoAte": "2026-12-29",
+ "observacao": "O link para pagar o sinal vence na terça-feira, 29 de dezembro."
 }
