@@ -1,0 +1,14 @@
+{
+ "profissional": "dhuann",
+ "situacao": "aberto",
+ "texto": "Veja o valor, escolha a data e reserve seu horário por aqui.",
+ "opcoes": [
+  {
+   "id": "a",
+   "nome": "Homenagem em traço fino",
+   "texto": "No punho, cerca de 6 cm, só preto",
+   "valor": 250
+  }
+ ],
+ "sinal": 50
+}
