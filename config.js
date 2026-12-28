@@ -49,7 +49,7 @@ const CONFIG={
   // Só aparece para o cliente o que estiver em "abertos" e não estiver em "fechados".
   // Para fechar um horário: fechados:{'2027-01-07':['15h']}. "max" é o limite de clientes por dia (0 = sem limite).
   agenda:{
-    dhuann:{horas:['10h', '15h', '18h30'], max:2, fechados:{'2027-01-06':['10h', '15h'], '2027-01-07':['10h', '15h', '18h30'], '2027-01-09':['10h', '15h'], '2027-01-13':['10h']}, abertos:{
+    dhuann:{horas:['10h', '15h', '18h30'], max:2, fechados:{'2027-01-06':['10h', '15h'], '2027-01-07':['10h', '15h', '18h30'], '2027-01-09':['10h', '15h'], '2027-01-13':['10h'], '2027-01-15':['18h30']}, abertos:{
       '2027-01-06':['10h', '15h'],
       '2027-01-07':['10h', '15h', '18h30'],
       '2027-01-08':['10h', '15h', '18h30'],
