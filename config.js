@@ -9,6 +9,9 @@ const CONFIG={
       botao:'Garantir meu flash', destino:'flash', imagem:'campanhas/flash.webp', fundo:'#ff6a45', letra:'#23100a', ate:'2027-01-17'},
     {titulo:'Laser Day', quando:'10 de janeiro', texto:'Remoção de tatuagens com sessões a partir de R$ 200.',
       botao:'Agendar remoção', destino:'laser', imagem:'campanhas/laser.webp', fundo:'#17301f', letra:'#f4f1ea', ate:'2027-01-10'},
+    // Destino com barra abre uma página própria, dentro da pasta com esse nome.
+    {titulo:'Minha primeira tatuagem', quando:'Novo', texto:'Simule no corpo.',
+      botao:'Começar', destino:'primeira-tatuagem/', imagem:'campanhas/primeira.webp', fundo:'#110e0c', letra:'#ecdccb'},
   ],
 
   // Flash day. "fim" é a hora de encerrar: o último horário fica um "intervalo" (em minutos) antes. Horários, separados por profissional.
