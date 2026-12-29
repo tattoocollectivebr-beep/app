@@ -1,0 +1,53 @@
+{
+ "profissional": "dhuann",
+ "situacao": "aberto",
+ "texto": "Veja os valores, escolha a data e reserve seu horário por aqui.",
+ "opcoes": [
+  {
+   "id": "c",
+   "nome": "Arte nas costas",
+   "texto": "Desenho e tamanho definidos com você",
+   "valor": 1200
+  },
+  {
+   "id": "e",
+   "nome": "Escrita",
+   "texto": "Até 6 cm",
+   "valor": 200
+  },
+  {
+   "id": "n",
+   "nome": "Constelação",
+   "texto": "Até 6 cm",
+   "valor": 200
+  },
+  {
+   "id": "t",
+   "nome": "As três artes",
+   "texto": "Costas, escrita e constelação",
+   "valor": 1600
+  },
+  {
+   "id": "dt",
+   "nome": "As três artes, com desconto",
+   "texto": "Reserve com o sinal e pague o restante no dia. Você economiza R$ 250",
+   "valor": 1350,
+   "de": 1600,
+   "desconto": true,
+   "ate": "2026-12-30"
+  },
+  {
+   "id": "pt",
+   "nome": "As três artes, com pagamento antecipado",
+   "texto": "Pague o valor total agora, no Pix ou no link de crédito. Você economiza R$ 500",
+   "valor": 1100,
+   "de": 1600,
+   "desconto": true,
+   "antecipado": true,
+   "ate": "2026-12-30"
+  }
+ ],
+ "sinal": 50,
+ "observacao": "Escolha aqui a data da primeira sessão. Se precisar de outras, combinamos pelo WhatsApp.",
+ "observacaoDesconto": "Condições válidas até 30 de dezembro. Escolha aqui a data da primeira sessão. Se precisar de outras, combinamos pelo WhatsApp."
+}
