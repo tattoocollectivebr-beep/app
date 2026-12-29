@@ -10,6 +10,12 @@
    "valor": 1200
   },
   {
+   "id": "l",
+   "nome": "Leque em estilo oriental",
+   "texto": "No antebraço, de 15 a 20 cm, preto e vermelho",
+   "valor": 600
+  },
+  {
    "id": "e",
    "nome": "Escrita",
    "texto": "Até 6 cm",
@@ -28,16 +34,32 @@
    "valor": 1600
   },
   {
-   "id": "pt",
+   "id": "q",
+   "nome": "As quatro artes",
+   "texto": "Costas, leque, escrita e constelação",
+   "valor": 2200
+  },
+  {
+   "id": "pq",
    "nome": "Voucher de desconto",
-   "texto": "As três artes, com pagamento antecipado do valor total, no Pix ou no crédito. Você economiza R$ 600",
+   "texto": "As quatro artes, com pagamento antecipado do valor total, no Pix ou no crédito. Você economiza R$ 950",
+   "valor": 1250,
+   "de": 2200,
+   "desconto": true,
+   "antecipado": true,
+   "ate": "2026-12-30",
+   "destaque": "Melhor oferta"
+  },
+  {
+   "id": "pt",
+   "nome": "Voucher das três artes",
+   "texto": "Costas, escrita e constelação, com pagamento antecipado no Pix ou no crédito. Você economiza R$ 600",
    "valor": 1000,
    "de": 1600,
    "desconto": true,
    "antecipado": true,
    "ate": "2026-12-30",
-   "pagamento": "https://checkout.nubank.com.br/PDEiDW7xqKa6q6nc",
-   "destaque": "Melhor oferta"
+   "pagamento": "https://checkout.nubank.com.br/PDEiDW7xqKa6q6nc"
   },
   {
    "id": "dt",
