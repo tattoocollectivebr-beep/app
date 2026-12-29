@@ -38,13 +38,14 @@
   },
   {
    "id": "pt",
-   "nome": "As três artes, com pagamento antecipado",
-   "texto": "Pague o valor total agora, no Pix ou no link de crédito. Você economiza R$ 500",
-   "valor": 1100,
+   "nome": "Voucher de desconto",
+   "texto": "As três artes, com pagamento antecipado do valor total, no Pix ou no crédito. Você economiza R$ 600",
+   "valor": 1000,
    "de": 1600,
    "desconto": true,
    "antecipado": true,
-   "ate": "2026-12-30"
+   "ate": "2026-12-30",
+   "pagamento": "https://checkout.nubank.com.br/PDEiDW7xqKa6q6nc"
   }
  ],
  "sinal": 50,
