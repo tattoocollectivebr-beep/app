@@ -28,15 +28,6 @@
    "valor": 1600
   },
   {
-   "id": "dt",
-   "nome": "As três artes, com desconto",
-   "texto": "Reserve com o sinal e pague o restante no dia. Você economiza R$ 250",
-   "valor": 1350,
-   "de": 1600,
-   "desconto": true,
-   "ate": "2026-12-30"
-  },
-  {
    "id": "pt",
    "nome": "Voucher de desconto",
    "texto": "As três artes, com pagamento antecipado do valor total, no Pix ou no crédito. Você economiza R$ 600",
@@ -45,7 +36,17 @@
    "desconto": true,
    "antecipado": true,
    "ate": "2026-12-30",
-   "pagamento": "https://checkout.nubank.com.br/PDEiDW7xqKa6q6nc"
+   "pagamento": "https://checkout.nubank.com.br/PDEiDW7xqKa6q6nc",
+   "destaque": "Melhor oferta"
+  },
+  {
+   "id": "dt",
+   "nome": "As três artes, com desconto",
+   "texto": "Reserve com o sinal e pague o restante no dia. Você economiza R$ 250",
+   "valor": 1350,
+   "de": 1600,
+   "desconto": true,
+   "ate": "2026-12-30"
   }
  ],
  "sinal": 50,
