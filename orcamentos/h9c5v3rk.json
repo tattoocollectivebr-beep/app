@@ -16,7 +16,8 @@
    "valor": 500,
    "de": 600,
    "desconto": true,
-   "ate": "2026-12-30"
+   "ate": "2026-12-30",
+   "pagamento": "https://checkout.nubank.com.br/llcAdDwlZRa6q6nc"
   },
   {
    "id": "p",
@@ -26,7 +27,8 @@
    "de": 600,
    "desconto": true,
    "antecipado": true,
-   "ate": "2026-12-30"
+   "ate": "2026-12-30",
+   "pagamento": "https://checkout.nubank.com.br/zy2ANsfk04a6q6nc"
   }
  ],
  "sinal": 50,
