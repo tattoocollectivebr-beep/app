@@ -93,7 +93,7 @@ const letras=n=>n.replace(/\btattoo\b/i,'').trim().split(/\s+/).filter(Boolean).
 const foto=p=>PUB+String(p).split('/').map(encodeURIComponent).join('/');
 /* linha do banco -> objeto da página. As artes viram arquivo local para o canvas poder gerar a imagem. */
 async function montar(r,artes=true){const t={...r,iniciais:letras(r.nome),cam:r.fotos,fotos:r.fotos.map(foto),lista:Array.isArray(r.artes)?r.artes:[],venda:r.venda||{},avatarU:r.avatar?foto(r.avatar):'',capaU:r.capa?foto(r.capa):''};
- t.proprias=t.lista.length>0;t.artes={...EXEMPLO[t.corpo]};t.arq={};
+ t.proprias=t.lista.length>0;t.artes={...EXEMPLO[t.corpo],...EXEMPLO.mulher,...EXEMPLO.homem};t.arq={};
  if(t.proprias){t.artes={};await Promise.all(t.lista.map(async(a,i)=>{const k='p'+i;let u=foto(a.p);if(artes)try{const q=await fetch(u);if(!q.ok)throw 0;u=URL.createObjectURL(await q.blob())}catch(e){}t.arq[k]=u}));t.lista.forEach((a,i)=>t.artes['p'+i]='Arte '+(i+1))}return t}
 const PARTES=(t=T)=>[['Dados',t.nome&&t.cidade&&t.estilo],['Instagram',t.instagram],['WhatsApp',zapOk(t.whatsapp)],['Fotos',t.fotos.length>=3],['Artes',t.proprias],['Valores',vende(t)]];
 const feito=i=>PARTES()[i][1]?'<small class="ok">Pronto</small>':'<small>Falta</small>',campo=(k,t,v,x='')=>`<label for="c-${k}">${t}</label><input type="text" id="c-${k}" data-campo="${k}" maxlength="60" value="${esc(v)}" ${x}>`;
