@@ -4,8 +4,8 @@ window.Corpo=(()=>{
 const VH=990,VN=['Frente','Lado esquerdo','Costas','Lado direito'];
 /* cada modelo: largura das 4 vistas, pixels por cm, prefixo dos arquivos, lugares [vista,x,y,cm] */
 const MODELOS={
- mulher:{VW:[271,164,261,164],PC:5.7,p:'',lado:[83,322],inicio:'Antebraço',L:{Ombro:[1,105,240,9],'Braço':[1,105,322,11],'Antebraço':[1,86,440,11],Punho:[1,62,512,5],Colo:[0,138,226,8],Nuca:[2,127,186,6],Costas:[2,127,246,15],Coxa:[1,83,650,15],Panturrilha:[2,79,785,12],Tornozelo:[1,105,895,5]},
-  faixas:[[200,'Ombro'],[370,'Braço'],[490,'Antebraço'],[560,'Punho'],[720,'Coxa'],[860,'Panturrilha'],[991,'Tornozelo']]},
+ mulher:{VW:[341,341,341,341],PC:5.5,p:'f',lado:[201,330],inicio:'Antebraço',L:{Ombro:[1,202,240,9],'Braço':[1,201,325,10],'Antebraço':[1,188,440,10],Punho:[1,157,503,5],Colo:[0,170,233,12],'Abdômen':[0,170,384,9],Nuca:[2,172,184,7],Costas:[2,170,257,16],Coxa:[1,186,650,14],Panturrilha:[2,125,785,11],Tornozelo:[1,202,890,5]},
+  faixas:[[285,'Ombro'],[385,'Braço'],[485,'Antebraço'],[590,'Punho'],[725,'Coxa'],[870,'Panturrilha'],[991,'Tornozelo']]},
  homem:{VW:[408,222,409,222],PC:5.24,p:'h',lado:[118,300],inicio:'Peito',L:{Peito:[0,160,262,14],Ombro:[0,97,250,11],'Braço':[0,86,325,12],'Antebraço':[0,64,425,12],Punho:[0,47,486,5],'Abdômen':[0,203,365,14],Costas:[2,204,290,26],Nuca:[2,204,180,7],Panturrilha:[2,135,755,14],Tornozelo:[1,147,893,6]},
   faixas:[[290,'Ombro'],[375,'Braço'],[480,'Antebraço'],[600,'Punho'],[860,'Panturrilha'],[991,'Tornozelo']]}};
 let VW,PC,M,MOD='';const LUGARES={};
