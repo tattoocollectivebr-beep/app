@@ -50,7 +50,7 @@ function gestos(c){
  c.addEventListener('pointerdown',e=>{if(!CC)return;try{c.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});andou=0;if(P.size===2){const[d,a]=dois();G={dois:1,d,a,cm:E.cm,r:E.r};marca=true;return pintar()}
   const[x,y]=pt(e);if(Math.hypot(E.x-x,E.y-y)<Math.max(E.cm*PC*.55,16)){G={arrasta:1,dx:E.x-x,dy:E.y-y};marca=true;pintar()}else G={anda:1,cx:cam.x,cy:cam.y,sx:e.clientX,sy:e.clientY}});
  c.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!q||!G)return;andou+=Math.abs(e.clientX-q.x)+Math.abs(e.clientY-q.y);q.x=e.clientX;q.y=e.clientY;
-  if(G.dois&&P.size>1){const[d,a]=dois();E.cm=Math.max(3,Math.min(35,G.cm*d/G.d));E.r=((G.r+(a-G.a)*180/Math.PI+540)%360+360)%360-180;muda();pintar()}
+  if(G.dois&&P.size>1){const[d,a]=dois();E.cm=Math.max(3,Math.min(E.max||35,G.cm*d/G.d));E.r=((G.r+(a-G.a)*180/Math.PI+540)%360+360)%360-180;muda();pintar()}
   else if(G.arrasta){const[x,y]=pt(e),X=x+G.dx,Y=y+G.dy;if(mv(E.v,X,Y)>.4){E.x=X;E.y=Y}else if(mv(E.v,X,E.y)>.4)E.x=X;else if(mv(E.v,E.x,Y)>.4)E.y=Y;pintar()}
   else if(G.anda){const k=CC.p/CC.f;cam.x=G.cx-(e.clientX-G.sx)*k;cam.y=G.cy-(e.clientY-G.sy)*k;pintar()}});
  const fim=e=>{if(!P.delete(e.pointerId))return;if(G?.anda&&andou<8&&e.type==='pointerup'){const[x,y]=pt(e);if(mv(E.v,x,y)>.4){E.x=x;E.y=y}}if(!P.size||G?.dois)G=null;if(!P.size){marca=false;const C=vista(c.width,c.height,cam);cam.x=C.ox+c.width/C.f/2;cam.y=C.oy+c.height/C.f/2}muda(true);pintar()};
