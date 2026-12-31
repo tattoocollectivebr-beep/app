@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="icon" href="../icone.svg"><title>Atendimento Tattoo Collective</title>
+<meta name="claude:search" content="Chatbot de atendimento de um estúdio de tatuagem. Responde preços, mostra horários livres, monta o pedido de agendamento e passa a conversa para uma pessoa no WhatsApp quando não sabe responder. Tela de conversa escura com botões de resposta rápida. Também chamado de assistente virtual ou robô de atendimento.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0c;--pan:#1f1f1c;--line:#3a3a36;--ink:#f4f1ea;--mut:#b4afa4;--gr:#8cc797;--sol:#ffd23f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Inter Tight",Helvetica,Arial,sans-serif}
+#app{height:100dvh;max-width:640px;margin:auto;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2,p,ol{margin:0}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app">
+<style>header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}header img{width:52px;height:52px}header h1{font-size:19px;line-height:1.2;font-weight:600}header p{font-size:14px;color:var(--mut)}header button{margin-left:auto;flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--mut);text-decoration:underline}
+.abas{display:flex;padding:0 16px;gap:22px;border-bottom:1px solid var(--line)}.abas a{padding:11px 0;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}.abas a[aria-current]{color:var(--ink);border-color:var(--sol)}</style>
+<header><img src="../sol.webp" alt=""><div><h1>Tattoo Collective</h1><p>Assistente automático do estúdio</p></div><button type="button" id="novo">Recomeçar</button></header>
+
+<style>#chat{flex:1;display:flex;flex-direction:column;min-height:0}#log{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:10px 14px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere;flex:none}.b{align-self:flex-start;background:var(--pan);border-bottom-left-radius:4px}.u{align-self:flex-end;background:#25543a;border-bottom-right-radius:4px;margin-block:8px}
+.dig{color:var(--mut)}.dig i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--mut);animation:d 1s infinite}.dig i:nth-child(2){animation-delay:.15s}.dig i:nth-child(3){animation-delay:.3s}@keyframes d{50%{opacity:.25}}
+.c{flex:none;margin-block:8px;background:var(--sol);color:#23100a;border-radius:16px;padding:16px;display:grid;gap:12px}.c h2{font-size:21px;line-height:1.15}.c dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.c dt{opacity:.75}.c dd{margin:0;font-weight:600;overflow-wrap:anywhere}.c a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px;border-radius:10px;background:#23100a;color:#fff;font-weight:600;text-align:center;text-decoration:none}.c p{font-size:14px}
+#ops{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;max-height:38dvh;overflow-y:auto;flex:none}#ops button{min-height:44px;padding:8px 15px;border:1px solid var(--gr);border-radius:22px;background:none;color:var(--gr);font-weight:600;text-align:left}
+#f{display:flex;gap:8px;padding:8px 16px 14px}#f input{flex:1;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:24px;background:var(--pan)}#f button{min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--gr);color:#0b120c;font-weight:600}</style>
+<section id="chat"><div id="log" role="log" aria-live="polite"></div><div id="ops"></div>
+<form id="f"><input id="txt" autocomplete="off" maxlength="500" placeholder="Escreva sua mensagem" aria-label="Sua mensagem"><button>Enviar</button></form></section>
+
+</div>
+<script src="../config.js"></script>
+<script>{
+// ===== O QUE VOCÊ PODE MUDAR =====
+// Preços do flash e do laser, profissionais e agenda vêm do config.js do aplicativo.
+const BOT={
+  minimoTattoo:0, // valor mínimo de uma tatuagem personalizada. 0: o bot não fala em mínimo.
+  endereco:'Rua Caldas Novas, 50, sala 11, Bethaville I, Barueri, SP',
+  simulador:'https://app.tattoocollectivebr.com/pulso/#dhuann-rosembach', // simulador com orçamento do Dhuann
+  agenda:'https://app.tattoocollectivebr.com/#dhuann', // agenda do Dhuann
+  geral:'dhuann', // quem recebe as dúvidas gerais
+  cowork:{'Diária':180,'Semanal':600,'Meia bancada':800,'Residente mensal':1800},
+  coworkPromo:{plano:'Residente mensal',valor:1500,ate:'2027-01-20'},
+};
+// =================================
+const $=s=>document.querySelector(s),A=CONFIG.profissionais,L=CONFIG.laser,FL=CONFIG.flash;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,hoje=()=>iso(new Date());
+const rs=n=>'R$\u00a0'+n.toLocaleString('pt-BR'),dt=s=>new Date(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8));
+const br=s=>dt(s).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.',''),lg=s=>dt(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const N=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),pn=k=>A[k].n.split(' ')[0];
+const temFlash=()=>FL.data>hoje(),temLaser=()=>L.data>hoje();
+// Mesma regra do aplicativo: abertos menos fechados, limite por dia e sem o dia do Laser Day.
+function livres(k){const a=CONFIG.agenda[k],r={};for(const d of Object.keys(a.abertos).sort()){const f=a.fechados[d]||[];if(d<=hoje()||a.max&&f.length>=a.max||k==L.profissional&&d==L.data)continue;const h=a.horas.filter(x=>a.abertos[d].includes(x)&&!f.includes(x));if(h.length)r[d]=h}return r}
+const mi=h=>+h.slice(0,2)*60+ +h.slice(3),FH=[];for(let m=mi(FL.inicio);m<mi(FL.fim);m+=FL.intervalo)FH.push((m/60|0)+'h'+(m%60?String(m%60).padStart(2,'0'):''));
+const cw=()=>Object.entries(BOT.cowork).map(([n,v])=>[n,BOT.coworkPromo.plano==n&&hoje()<=BOT.coworkPromo.ate?BOT.coworkPromo.valor:v]);
+
+const zero=()=>({log:[],ops:[],passo:'livre',d:{},erros:0,ult:''});let S=zero(),fila=[],tm=0;
+// Aberto dentro de um orçamento: chat/#orc-codigo.profissional
+const mo=location.hash.match(/^#orc-([a-z0-9]+)\.(\w+)$/),ORC=mo&&A[mo[2]]?{c:mo[1],p:mo[2]}:null;
+const MENU=()=>ORC?['Como funciona o pagamento','Como reservo a data','Mudar algo no orçamento','Novidades do estúdio','Endereço','Falar com uma pessoa']:['Simular meu orçamento','Ver preços','Agendar tatuagem',...(temFlash()?['Flash Tattoo']:[]),'Remoção a laser','Cowork','Novidades do estúdio','Endereço','Falar com uma pessoa'];
+
+// ---------- tela ----------
+function item(x){let e;if(x.card){e=document.createElement('div');e.className='c';const h=document.createElement('h2');h.textContent=x.card.t;const dl=document.createElement('dl');for(const [k,v] of x.card.l){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;dl.append(a,b)}
+  e.append(h,dl);for(const [t,u] of x.card.b){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;e.append(a)}const p=document.createElement('p');p.textContent=x.card.p;e.append(p)}
+ else{e=document.createElement('div');e.className='m '+x.q;e.textContent=x.t}return e}
+function fim(){const l=$('#log');l.scrollTop=l.scrollHeight}
+function botoes(){$('#ops').replaceChildren(...(fila.length?[]:S.ops).map(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>recebe(o);return b}));fim()}
+function anda(){$('.dig')?.remove();if(!fila.length){tm=0;botoes();return}const d=document.createElement('div');d.className='m b dig';d.innerHTML='<i></i><i></i><i></i>';$('#log').append(d);fim();
+ tm=setTimeout(()=>{d.remove();const x=fila.shift();S.log.push(x);$('#log').append(item(x));fim();anda()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:Math.min(900,350+(x=>x.t?.length||40)(fila[0])*6))}
+const fala=(...t)=>{for(const x of t)fila.push(typeof x=='string'?{q:'b',t:x}:x)};
+const espera=(p,ops=[])=>{S.passo=p;S.ops=ops;botoes();if(!tm)anda()};
+
+// ---------- passar para uma pessoa ----------
+function passa(motivo,k){const d=S.d,p=k||d.prof||ORC?.p||BOT.geral,a=A[p],l=[];
+ for(const [n,v] of [['Orçamento',ORC?.c],['Nome',d.nome],['Assunto',d.serv],['Ideia',d.ideia],['Região',d.regiao],['Tamanho',d.tam],['Opção',d.op],['Data',d.data&&(d.data.length==10&&d.data[4]=='-'?br(d.data):d.data)],['Horário',d.hora],['Motivo',motivo],['Mensagem',motivo&&S.ult]])if(v)l.push([n,v]);
+ const txt=`Olá, ${pn(p)}! Vim pelo atendimento do Tattoo Collective.\n\n${l.map(x=>x.join(': ')).join('\n')}${motivo?'':`\n\n${d.fecho}`}`,b=[];
+ if(!motivo&&d.pagar)b.push([`1. Pagar o sinal de ${rs(L.sinal)}`,d.pagar]);
+ b.push([(b.length?'2. ':'')+(motivo?`Falar com ${pn(p)} no WhatsApp`:`Enviar para ${pn(p)} no WhatsApp`),`https://wa.me/${a.z}?text=${encodeURIComponent(txt)}`]);
+ const tel=a.z.replace(/^55(\d\d)(\d{5})(\d{4})$/,'($1) $2-$3');
+ fala({card:{t:motivo?`${pn(p)} continua com você`:'Seu pedido está pronto',l,b,p:(motivo?'Sua mensagem já vai junto, você não precisa repetir.':d.hora?'O horário só fica reservado depois da confirmação no WhatsApp.':'A resposta chega pelo WhatsApp.')+` WhatsApp: ${tel}`}});
+ S.d={};S.erros=0;espera('livre',['Voltar ao início'])}
+
+// ---------- perguntas de cada pedido ----------
+function agendar(prof){S.d={...S.d,serv:'Tatuagem',prof:prof||S.d.prof,data:0,hora:0};S.d.prof?pIdeia():(fala('Vamos marcar sua tatuagem.','Com quem você quer tatuar?',...Object.values(A).map(a=>`${a.n}: ${a.s}`)),espera('prof',Object.values(A).map(a=>a.n)))}
+function pIdeia(){if(S.d.ideia)return pReg();fala(`Combinado, com ${pn(S.d.prof)}.`,'Me conta sua ideia: o que você quer tatuar?');espera('ideia')}
+function pReg(){fala('Em qual parte do corpo?');espera('regiao',['Braço','Antebraço','Pulso','Costas','Costela','Perna','Ombro'])}
+function pTam(){fala('E o tamanho aproximado?');espera('tam',['Até 5 cm','5 a 10 cm','10 a 20 cm','Maior que 20 cm'])}
+function pData(n=6){const d=Object.keys(livres(S.d.prof));if(!d.length){fala('Não tenho datas abertas na agenda agora. A data fica para combinar no WhatsApp.');S.d.data='a combinar';return pNome()}
+ S.d.n=n;fala(n==6?`Estas são as próximas datas livres com ${pn(S.d.prof)}. Qual fica melhor?`:'Aqui estão mais datas.');espera('data',[...d.slice(0,n).map(br),...(d.length>n?['Mais datas']:[]),'Combinar depois'])}
+function pHora(){const h=livres(S.d.prof)[S.d.data];fala(`${lg(S.d.data)[0].toUpperCase()+lg(S.d.data).slice(1)}, tenho estes horários livres:`);espera('hora',[...h,'Outra data'])}
+function pNome(){fala('Para fechar, qual é o seu nome?');espera('nome')}
+function flash(){if(!temFlash())return duvida('Flash Tattoo');S.d={serv:`Flash Tattoo, ${br(FL.data)}`};precoFlash();fala('Qual opção você quer?');espera('fop',FL.opcoes.map(o=>o.nome))}
+function laser(){S.d={prof:L.profissional};if(temLaser()){S.d.serv='Laser Day';precoLaser();const h=L.horas.filter(x=>!L.fechados.includes(x));fala('Quer reservar um horário?');espera('lh',[...h,'Agora não'])}else{S.d.serv='Avaliação de laser';fala('O valor da remoção sai na avaliação, porque depende do tamanho e da cor da tatuagem.','Em qual parte do corpo ela está?');espera('lreg')}}
+function cowork(){S.d={serv:'Cowork',prof:BOT.geral};precoCw();fala('Qual plano combina com você?');espera('cop',cw().map(x=>x[0]))}
+const precoFlash=()=>fala(`O Flash Tattoo é ${lg(FL.data)}, na inauguração do estúdio.`,FL.opcoes.map(o=>`${o.nome}: ${o.aPartir?'a partir de ':''}${rs(o.valor)}\n${o.texto}`).join('\n\n'));
+const precoLaser=()=>temLaser()?fala(`O Laser Day é ${lg(L.data)}, com sessões a partir de ${rs(L.preco)}.`,'O valor definitivo sai na avaliação, porque depende do tamanho e da cor da tatuagem.',...(L.sinal?[`Para reservar, o sinal é de ${rs(L.sinal)}, descontado da sessão. Se você desmarcar, ele não é devolvido. Se a avaliação mostrar que a sessão não pode ser feita, devolvemos.`]:[])):fala('O valor da remoção sai na avaliação, porque depende do tamanho e da cor da tatuagem.');
+const precoCw=()=>fala('O cowork funciona das 8h à meia-noite, de segunda a sábado.',cw().map(([n,v])=>`${n}: ${rs(v)}${n=='Diária'?'':n=='Semanal'?' por 7 dias':' por mês'}`).join('\n'));
+const precoTattoo=()=>fala('Cada tatuagem é um projeto, então o valor depende do tamanho, da região e dos detalhes.',...(BOT.minimoTattoo?[`Trabalhos personalizados começam em ${rs(BOT.minimoTattoo)}.`]:[]),'Respondendo três perguntas, seu pedido chega pronto e o orçamento volta pelo WhatsApp.');
+function duvida(m){passa(m)}
+
+// ---------- entender o que foi escrito ----------
+const RE={
+ humano:/\b(humano|atendente|alguem|uma pessoa|pessoa de verdade|falar com (o |a )?(dhuann|duan|gui|guilherme))\b/,
+ saude:/gravid|gestante|amament|alergi|queloide|diabet|anticoagul|roacutan|isotretino|infeccion|inflam|\bpus\b|febre|hemofil|epilep|menor de idade|tenho 1[0-7]\b|(filh|sobrinh|net|irm)[ao]?\w* .{0,15}(quer|tem 1[0-7])\b/,
+ queixa:/reclam|insatisfeit|nao gostei|reembols|estorno|meu dinheiro|procon|pessimo|absurdo/,
+ remarca:/remarc|reagend|desmarc|cancel|adiar|mudar (o |meu )?(horario|dia|data)/,
+ desconto:/descont|mais barato|\bcaro\b|melhor preco|abaixa|negoci|voucher|cupom/,
+ pagar:/\bpix\b|parcel|cartao|credito|debito|\bpag(ar|o|amento)\b|\bsinal\b/,
+ onde:/endereco|onde fica|localiza|como chego|estaciona|\brua\b|\bbairro\b/,
+ cowork:/cowork|coworking|cadeira|bancada|diaria|sou tatuador|alugar/,
+ laser:/laser|remocao|remover|apagar/,
+ flash:/flash|inaugura/,
+ preco:/quanto|preco|valor|custa|orcamento/,
+ artista:/artista|tatuadores|quem tatua|portfolio|instagram|trabalhos/,
+ agendar:/agend|marcar|horario|vaga|disponiv|data|tatuar|tatuagem|tattoo|reservar/,
+ oi:/^(oi+|ola|opa|bom dia|boa tarde|boa noite|e ai|hey)\b/,
+ valeu:/obrigad|valeu|brigad/};
+const e=(k,t)=>RE[k].test(t);
+const SAIDA=['humano','saude','queixa'],PERG=['onde','pagar','preco','desconto'];
+function resposta(k){ // responde sem sair do pedido
+ if(k=='onde')fala(`Estamos na ${BOT.endereco}.`);
+ if(k=='pagar')fala('Você pode pagar por Pix ou por link no cartão de crédito.','Para reservar a data existe um sinal, descontado do valor final. O valor e o parcelamento vêm com o seu orçamento.');
+ if(k=='preco')S.d.serv?.startsWith('Tat')?precoTattoo():S.d.serv=='Laser Day'?precoLaser():S.d.serv=='Cowork'?precoCw():precoFlash();
+ if(k=='desconto')fala('Condições especiais são definidas por quem vai te atender. Vou deixar seu pedido pronto para você perguntar no WhatsApp.')}
+function simular(){fala('Você escolhe a arte, vê no corpo e recebe o orçamento.','Fechando a tatuagem por esse link, você garante um desconto especial.',{card:{t:'Simule e depois agende',l:[['Profissional',A.dhuann.n]],b:[['1. Simular meu orçamento',BOT.simulador],['2. Escolher dia e horário',BOT.agenda]],p:'O horário só fica reservado depois da confirmação no WhatsApp.'}});espera('livre',['Falar com uma pessoa','Voltar ao início'])}
+// Novidades: as campanhas do config.js que ainda estão valendo, mais o cowork.
+function novidades(){const C=CONFIG.campanhas.filter(c=>c.ate>=hoje());fala('Olha o que está acontecendo no estúdio:',...C.map(c=>`${c.titulo}, ${c.quando}\n${c.texto}`),`Cowork para profissionais\nDiária de ${rs(BOT.cowork['Diária'])}, das 8h à meia-noite.`,'Quer saber mais sobre algum?');
+ espera('livre',[...(temFlash()?['Flash Tattoo']:[]),...(temLaser()?['Laser Day']:[]),'Cowork','Voltar ao início'])}
+function doOrc(t){const f=(...x)=>{fala(...x);espera('livre',MENU());return true};
+ if(/mudar algo|alterar|trocar|mudar (o |a )?(desenho|arte|tamanho|lugar)/.test(t)){fala(`Quem ajusta o orçamento é ${pn(ORC.p)}. Me conta o que você quer mudar?`);espera('muda');return true}
+ if(e('desconto',t)&&!e('flash',t)){fala('Se aparecer um sol na página do seu orçamento, toque nele: é a sua condição especial.','Para outra condição, fale direto com quem preparou.');passa('Pergunta sobre desconto');return true}
+ if(e('laser',t)||e('flash',t)||e('cowork',t)||e('onde',t)||e('remarca',t))return false;
+ if(/reserv/.test(t)||e('agendar',t)&&!e('pagar',t))return f('Na página do seu orçamento, escolha a opção, o dia e o horário livre.','Depois toque no botão no fim da página. A data fica reservada quando o pagamento for confirmado no WhatsApp.');
+ if(e('pagar',t))return f('Você pode pagar por Pix ou por link no cartão de crédito.','O sinal que aparece no orçamento é descontado do valor final.','Depois que você escolhe a opção, o dia e o horário, a página mostra como seguir com o pagamento.');
+ if(e('preco',t))return f('O valor de cada opção está na página do seu orçamento. O sinal aparece no resumo, no fim da página.');
+ return false}
+function livre(t){
+ if(/novidade|acontecendo|promoc|campanha/.test(t))return novidades();
+ if(ORC&&doOrc(t))return;
+ if(!ORC&&/simul/.test(t))return simular();
+ if(e('remarca',t))return fala('Mudanças em horário já marcado são feitas direto com o profissional.'),passa('Mudar horário marcado');
+ if(e('desconto',t))return fala('Condições especiais são definidas por quem vai te atender.'),passa('Pergunta sobre desconto');
+ if(e('pagar',t)&&!e('preco',t)){resposta('pagar');return espera('livre',['Agendar tatuagem','Ver preços','Falar com uma pessoa'])}
+ if(e('onde',t)){resposta('onde');return espera('livre',['Agendar tatuagem','Ver preços','Falar com uma pessoa'])}
+ if(e('cowork',t))return cowork();
+ if(e('laser',t))return laser();
+ if(e('flash',t))return flash();
+ if(e('preco',t)){if(/tatu|tattoo|\d ?cm|fine ?line|desenho|fechamento|braco|costa|perna|cobertura|orcamento/.test(t)){precoTattoo();return agendar()}
+  fala('Claro! O preço é de qual serviço?');return espera('livre',['Preço de tatuagem',...(temFlash()?['Flash Tattoo']:[]),'Remoção a laser','Cowork'])}
+ if(e('artista',t)){fala(...Object.values(A).map(a=>`${a.n}: ${a.s}.\nInstagram: @${a.i}`));return espera('livre',['Agendar tatuagem','Ver preços'])}
+ const p=/\bgui(lherme)?\b/.test(t)?'gui':/\bdhuann?|duan\b/.test(t)?'dhuann':0;
+ if(e('agendar',t)||p)return agendar(p);
+ if(e('valeu',t)){fala('Eu que agradeço! Precisando, é só chamar.');return espera('livre',MENU())}
+ if(e('oi',t)||t=='voltar ao inicio'||t=='menu'){fala('Oi! Como posso te ajudar?');return espera('livre',MENU())}
+ return nao(()=>{fala('Não entendi bem. É sobre algum destes assuntos?');espera('livre',MENU())})}
+function nao(tenta){if(++S.erros>1){fala('Essa eu não sei responder com segurança, então vou te passar para uma pessoa.');return passa('O assistente não soube responder')}tenta()}
+function achaData(t,k){const D=Object.keys(k);let m;if(m=t.match(/(\d{1,2})[\/\-.](\d{1,2})/))return D.find(d=>+d.slice(8)==m[1]&&+d.slice(5,7)==m[2]);
+ if(/amanha/.test(t)){const x=new Date();x.setDate(x.getDate()+1);return D.find(d=>d==iso(x))}
+ if(m=t.match(/\b(\d{1,2})\b/))return D.find(d=>+d.slice(8)==m[1]);
+ const w=['domingo','segunda','terca','quarta','quinta','sexta','sabado'].findIndex(x=>t.includes(x));return w<0?0:D.find(d=>dt(d).getDay()==w)}
+function achaHora(t,H){const m=t.match(/(\d{1,2})(?:\s*(?:h|:|horas?)\s*(\d{2})?)?/);return m&&H.find(h=>{const [a,b]=h.split('h');return +a==m[1]&&(b||'00')==(m[2]||'00')})}
+const lista=(t,a)=>a.find(x=>N(x)==t)||a.find(x=>t.length>2&&(N(x).includes(t)||t.includes(N(x).split(' ')[0])));
+const prof=t=>Object.keys(A).find(k=>t.includes(N(A[k].n).split(' ')[0]))||(/duan|dhuan/.test(t)?'dhuann':/guilherme/.test(t)?'gui':0);
+
+const PASSO={livre,
+ muda(t,o){if(t.length<3)return de('Pode me contar um pouco mais?');ok();passa('Quer mudar o orçamento')},
+ prof(t){const k=prof(t);if(!k)return de('Escolha um dos profissionais, por favor.');S.d.prof=k;ok();pIdeia()},
+ ideia(t,o){if(t.length<3)return de('Pode me contar um pouco mais sobre a ideia?');S.d.ideia=o;ok();pReg()},
+ regiao(t,o){S.d.regiao=o;ok();pTam()},
+ tam(t,o){S.d.tam=o;ok();pData()},
+ data(t){if(/mais datas/.test(t))return pData(S.d.n+8);if(/combinar|depois|nao sei|tanto faz/.test(t)){S.d.data='a combinar';ok();return pNome()}
+  const d=achaData(t,livres(S.d.prof));if(!d)return de('Essa data não está livre. Escolha uma destas, ou combine depois no WhatsApp.');S.d.data=d;ok();pHora()},
+ hora(t){if(/outra/.test(t))return pData();const h=achaHora(t,livres(S.d.prof)[S.d.data]||[]);if(!h)return de('Esse horário não está livre nesse dia. Escolha um destes, por favor.');S.d.hora=h;ok();pNome()},
+ fop(t){const o=/\b(2|dois|duas)\b/.test(t)?FL.opcoes.find(x=>x.qtd==2):/maior/.test(t)?FL.opcoes.find(x=>x.id=='maior'):/\b(1|um|uma)\b/.test(t)?FL.opcoes[0]:0;if(!o)return de('Escolha uma das opções, por favor.');S.d.op=`${o.nome}, ${o.aPartir?'a partir de ':''}${rs(o.valor)}`;ok();fala('Com quem você quer fazer?');espera('fprof',FL.profissionais.map(k=>A[k].n))},
+ fprof(t){const k=prof(t);if(!k)return de('Escolha um dos profissionais, por favor.');S.d.prof=k;ok();fala('Qual horário fica melhor?');espera('fh',FH.filter(h=>!(FL.fechados[k]||[]).includes(h)))},
+ fh(t){const h=achaHora(t,S.ops);if(!h)return de('Esse horário não está livre. Escolha um destes, por favor.');S.d.data=FL.data;S.d.hora=h;ok();pNome()},
+ lh(t){if(/nao|depois/.test(t)){S.d={};ok();fala('Tudo bem! Posso ajudar com mais alguma coisa?');return espera('livre',MENU())}
+  const h=achaHora(t,S.ops);if(!h)return de('Esse horário não está livre. Escolha um destes, por favor.');S.d.data=L.data;S.d.hora=h;ok();fala('Em qual parte do corpo está a tatuagem que você quer remover?');espera('lreg')},
+ lreg(t,o){S.d.regiao=o;ok();fala('E o tamanho aproximado dela?');espera('ltam',['Até 5 cm','5 a 10 cm','10 a 20 cm','Maior que 20 cm'])},
+ ltam(t,o){S.d.tam=o;ok();pNome()},
+ cop(t){const x=lista(t,cw().map(y=>y[0]));if(!x)return de('Escolha um dos planos, por favor.');S.d.op=`${x}, ${rs(cw().find(y=>y[0]==x)[1])}`;ok();fala('Para qual data?');espera('cdata')},
+ cdata(t,o){S.d.data=o;ok();pNome()},
+ nome(t,o){if(t.length<2||/\d/.test(t))return de('Me diz só o seu nome, por favor.');S.d.nome=o;ok();const d=S.d;
+  if(d.serv=='Laser Day'){d.pagar=L.pagamento&&L.pagamentoAte>=hoje()?L.pagamento:'';d.fecho=d.pagar?'Vou enviar o comprovante do sinal aqui.':`Pode me enviar o link para pagar o sinal de ${rs(L.sinal)}?`}
+  else d.fecho=d.serv=='Tatuagem'?`Pode me passar o orçamento${d.hora?' e confirmar esse horário':''}?`:d.serv=='Cowork'?'Ainda tem vaga?':d.hora?'Pode confirmar esse horário?':'Quais datas estão disponíveis?';
+  fala(`Pronto, ${o.split(' ')[0]}! Confira seu pedido e toque para enviar.`);passa('')}};
+const ok=()=>{S.erros=0},de=m=>nao(()=>{fala(m);espera(S.passo,S.ops)});
+
+function recebe(o){o=o.trim();if(!o)return;if(tm){clearTimeout(tm);tm=0;$('.dig')?.remove();for(const x of fila){S.log.push(x);$('#log').append(item(x))}fila=[]}
+ const t=N(o),x={q:'u',t:o};S.log.push(x);$('#log').append(item(x));S.ult=o;
+ if(t=='voltar ao inicio'||t=='menu'){S.d={};S.erros=0;fala('Como posso te ajudar?');return espera('livre',MENU())}
+ for(const k of SAIDA)if(e(k,t)){fala({humano:'Claro, vou te passar para uma pessoa.',saude:'Isso precisa ser avaliado por uma pessoa, com cuidado. Vou te passar para o profissional.',queixa:'Sinto muito por isso. Quem resolve com você é uma pessoa da equipe.'}[k]);return passa({humano:'Pediu para falar com uma pessoa',saude:'Saúde ou idade: avaliar antes de marcar',queixa:'Reclamação'}[k])}
+ if(S.passo!='livre'&&!S.ops.includes(o)){const k=/\?|^(quanto|qual|onde|como|aceita|tem )/.test(t)&&PERG.find(k=>e(k,t));if(k){resposta(k);fala('Continuando seu pedido:');return espera(S.passo,S.ops),volta()}
+  if(/^(cancelar|sair|parar|desisto)$/.test(t)){S.d={};fala('Tudo bem, parei por aqui. Posso ajudar com outra coisa?');return espera('livre',MENU())}}
+ PASSO[S.passo](t,o)}
+const PERGUNTA={muda:'O que você quer mudar?',prof:'Com quem você quer tatuar?',ideia:'O que você quer tatuar?',regiao:'Em qual parte do corpo?',tam:'Qual o tamanho aproximado?',data:'Qual data fica melhor?',hora:'Qual horário fica melhor?',nome:'Qual é o seu nome?',fop:'Qual opção você quer?',fprof:'Com quem você quer fazer?',fh:'Qual horário fica melhor?',lh:'Qual horário fica melhor?',lreg:'Em qual parte do corpo está a tatuagem?',ltam:'Qual o tamanho dela?',cop:'Qual plano combina com você?',cdata:'Para qual data?'};
+function volta(){fala(PERGUNTA[S.passo])}
+function abre(){clearTimeout(tm);tm=0;fila=[];S=zero();$('#log').replaceChildren();if(ORC){fala('Oi! Ficou com alguma dúvida no seu orçamento?',`Sou o assistente automático do estúdio. Respondo por aqui e chamo ${pn(ORC.p)} quando precisar.`);return espera('livre',MENU())}fala('Oi! Que bom ter você aqui.','Sou o assistente automático do Tattoo Collective. Passo preços, mostro horários livres, conto as novidades do estúdio e chamo uma pessoa quando precisar.','Como posso te ajudar?');espera('livre',MENU())}
+$('#f').onsubmit=v=>{v.preventDefault();const i=$('#txt'),t=i.value;i.value='';recebe(t)};$('#novo').onclick=abre;
+
+
+const H=window.claude?.hot;H?.snapshot?.(()=>({S:{...S,log:[...S.log,...fila]}}));
+const inicia=d=>{if(d?.S?.log?.length){S=d.S;$('#log').replaceChildren(...S.log.map(item));botoes()}else abre()};
+H?.ready?H.ready(inicia):inicia(H?.data);
+}</script></body></html>
